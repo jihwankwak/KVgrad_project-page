@@ -238,24 +238,6 @@
     line-height: 1.5;
   }
 
-  .result-figure { margin: 34px 0 0; }
-  .result-figure img {
-    width: 100%;
-    max-width: 440px;
-    height: auto;
-    display: block;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #fff;
-  }
-  .result-figure figcaption {
-    font-size: 14px;
-    color: var(--muted);
-    margin-top: 12px;
-    line-height: 1.5;
-    max-width: 640px;
-  }
-
   .formula {
     font-family: var(--mono);
     font-size: 14px;
@@ -520,12 +502,6 @@
       <span><span class="dot" style="background:var(--ink)"></span>KVgrad (MLP), the distilled scorer</span>
     </div>
 
-    <figure class="result-figure">
-      <img src="assets/fig_nlcr_vs_cost_llama8b_r4_c256.png"
-           alt="Scatter plot of near-lossless compression ratio against time-to-first-token on Llama-3.1-8B for AdaKV, KVzip, KVzip+, KVgrad, KVzip+ (MLP) and KVgrad (MLP)." />
-      <figcaption>Near-lossless compression ratio vs. time-to-first-token on Llama-3.1-8B (16K context). Exact KVgrad has the highest compression ratio (6.2×) at the longest scoring time. KVgrad (MLP) brings the time down to prefill only and keeps most of the compression ratio (5.4×).</figcaption>
-    </figure>
-
     <p class="lead" style="margin-top:26px">Beyond text, KVgrad transfers to vision-language models. On <strong>Video-MME</strong> and <strong>MLVU</strong> with Qwen3-VL-2B, 4B and 8B, it outperforms the video-specific baselines InfiniPot-V and V-CAST in every setting, and it is the best method at 64:1 and 128:1 compression.</p>
   </div>
 </section>
@@ -539,8 +515,8 @@
 
     <figure class="idea-figure">
       <img src="assets/project_figure.png"
-           alt="KVgrad traces each cache entry's influence from its value vector all the way to the model's final hidden state, whereas prior work stops at the local attention output." />
-      <figcaption>Prior work scores a cache entry by its local attention contribution; KVgrad measures its global influence flow to the final layer.</figcaption>
+           alt="Three panels. (a) Prior work scores a cache entry by its local contribution to the attention output. (b) KVgrad follows the influence of the entry to the final hidden states. (c) Scatter plot of near-lossless compression ratio against time-to-first-token on Llama-3.1-8B for AdaKV, KVzip, KVzip+, KVgrad, KVzip+ (MLP) and KVgrad (MLP)." />
+      <figcaption>(a) Prior work scores a cache entry by its local contribution to the attention output. (b) KVgrad measures the influence flow from the entry to the final hidden states. (c) Near-lossless compression ratio vs. time-to-first-token on Llama-3.1-8B. Exact KVgrad has the highest compression ratio at the longest scoring time. KVgrad (MLP) brings the time down to prefill only and keeps most of the compression ratio.</figcaption>
     </figure>
 
     <div class="formula" aria-label="KVgrad importance score">
