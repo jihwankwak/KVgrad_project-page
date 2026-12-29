@@ -238,6 +238,24 @@
     line-height: 1.5;
   }
 
+  .result-figure { margin: 34px 0 0; }
+  .result-figure img {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .result-figure figcaption {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.5;
+    max-width: 640px;
+  }
+
   .formula {
     font-family: var(--mono);
     font-size: 14px;
@@ -502,6 +520,12 @@
       <span><span class="dot" style="background:var(--ink)"></span>KVgrad (MLP), the distilled scorer</span>
     </div>
 
+    <figure class="result-figure">
+      <img src="assets/fig_nlcr_vs_cost_llama8b_r4_c256.png"
+           alt="Scatter plot of near-lossless compression ratio against time-to-first-token on Llama-3.1-8B for AdaKV, KVzip, KVzip+, KVgrad, KVzip+ (MLP) and KVgrad (MLP)." />
+      <figcaption>Near-lossless compression ratio vs. time-to-first-token on Llama-3.1-8B (16K context). Exact KVgrad has the highest compression ratio (6.2×) at the longest scoring time. KVgrad (MLP) brings the time down to prefill only and keeps most of the compression ratio (5.4×).</figcaption>
+    </figure>
+
     <p class="lead" style="margin-top:26px">Beyond text, KVgrad transfers to vision-language models. On <strong>Video-MME</strong> and <strong>MLVU</strong> with Qwen3-VL-2B, 4B and 8B, it outperforms the video-specific baselines InfiniPot-V and V-CAST in every setting, and it is the best method at 64:1 and 128:1 compression.</p>
   </div>
 </section>
@@ -514,7 +538,7 @@
     <p class="lead">A cache entry's true importance isn't just what it contributes at its own layer — it's how far that contribution echoes through the remaining blocks. KVgrad measures the full influence flow from the value vector <span style="font-family:var(--mono)">v<sub>c</sub><sup>ℓ</sup></span> to the final hidden state.</p>
 
     <figure class="idea-figure">
-      <img src="assets/fig_nlcr_vs_cost_llama8b_r4_c256.png"
+      <img src="assets/project_figure.png"
            alt="KVgrad traces each cache entry's influence from its value vector all the way to the model's final hidden state, whereas prior work stops at the local attention output." />
       <figcaption>Prior work scores a cache entry by its local attention contribution; KVgrad measures its global influence flow to the final layer.</figcaption>
     </figure>
