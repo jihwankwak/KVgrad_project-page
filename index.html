@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>KVgrad — Query-Agnostic KV Cache Eviction via Gradient-based Global Importance Scoring</title>
-<meta name="description" content="KVgrad: a query-agnostic KV cache eviction method that scores each cache entry by its global impact on the model's final representation, achieving 6.42x average compression with under 2% loss." />
+<meta name="claude:search" content="Project page for the ICLR 2027 paper KVgrad, a gradient-based, query-agnostic KV cache eviction method for large language models. It shows the authors, links to the paper and the code in KVpress, key results with a comparison table against KVzip+, the main idea with the scoring formula, and a BibTeX entry. Warm off-white academic paper page with a red accent." />
+<meta name="description" content="KVgrad: a query-agnostic KV cache eviction method that scores each cache entry by its global impact on the model's final representation, keeping accuracy loss under 2% up to a 5.9x compression ratio on average." />
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -396,35 +397,28 @@
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="wrap">
+    <div class="venue">ICLR 2027</div>
     <h1 class="title"><span class="kv">KVgrad</span>: Query-Agnostic KV&nbsp;Cache Eviction</h1>
     <p class="subtitle">Gradient-based global importance scoring that traces each cache entry's influence all the way to the model's final representation.</p>
 
-    <!-- EDIT: replace with the real author list and affiliations -->
     <div class="authors">
       <span class="a"><a href="https://www.linkedin.com/in/jihwan-kwak-383693286/" target="_blank" rel="noopener">Jihwan Kwak</a><sup>1,*</sup></span>,
       <span class="a"><a href="https://www.linkedin.com/in/sunghwan-joo-382754265/" target="_blank" rel="noopener">Sunghwan Joo</a><sup>1,*</sup></span>,
-      <span class="a"><a href="https://www.linkedin.com/in/%ED%99%A9%EC%A0%95%EC%9C%A4-%ED%95%99%EC%83%9D-%ED%98%91%EB%8F%99%EA%B3%BC%EC%A0%95-%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%A0%84%EA%B3%B5-881009356//" target="_blank" rel="noopener">Jung Yoon Hwang</a><sup>1</sup></span>,
       <span class="a"><a href="https://www.linkedin.com/in/jaeseok-byun-1096b2160/" target="_blank" rel="noopener">Jaeseok Byun</a><sup>1</sup></span>,
+      <span class="a"><a href="https://www.linkedin.com/in/%ED%99%A9%EC%A0%95%EC%9C%A4-%ED%95%99%EC%83%9D-%ED%98%91%EB%8F%99%EA%B3%BC%EC%A0%95-%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%A0%84%EA%B3%B5-881009356//" target="_blank" rel="noopener">Jung Yoon Hwang</a><sup>1</sup></span>,
       <span class="a"><a href="https://www.linkedin.com/in/taesup-moon-3468995/" target="_blank" rel="noopener">Taesup Moon</a><sup>1</sup></span>
     </div>
     <div class="affil"><sup>1</sup><a href="https://mindlab-snu.notion.site/" target="_blank" rel="noopener">M.IN.D Lab, Seoul National University</a></div>
     <div class="contrib-note"><sup>*</sup> Equal contribution</div>
 
     <div class="buttons">
-      <!-- EDIT arXiv id -->
-      <a class="btn accent" href="https://arxiv.org/abs/XXXX.XXXXX" aria-label="Read the paper on arXiv">
+      <a class="btn accent" href="https://openreview.net/pdf?id=cg1wTCJjjk" target="_blank" rel="noopener" aria-label="Read the paper (PDF on OpenReview)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h11l5 5v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm10 1.5V8h4.5L14 3.5zM7 12h10v1.4H7V12zm0 3.2h10v1.4H7v-1.4zm0 3.2h7v1.4H7v-1.4z"/></svg>
-        arXiv
+        Paper
       </a>
-      <!-- EDIT pdf link (or point to arXiv pdf) -->
-      <a class="btn alt" href="https://arxiv.org/pdf/XXXX.XXXXX" aria-label="Download the PDF">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 17.4 6.3 11.7l1.4-1.4L11 13.6V3h1zM5 19h14v2H5v-2z"/></svg>
-        PDF
-      </a>
-      <!-- EDIT github repo -->
-      <a class="btn" href="https://github.com/USERNAME/kvgrad" aria-label="View source code on GitHub">
+      <a class="btn" href="https://github.com/NVIDIA/kvpress" target="_blank" rel="noopener" aria-label="View the code in NVIDIA KVpress on GitHub">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.08.79 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-        Code
+        Code (KVpress)
       </a>
     </div>
   </div>
@@ -436,6 +430,11 @@
     <div class="eyebrow section-label">Updates</div>
     <ul class="updates">
       <!-- EDIT: add newest entries at the top -->
+      <li>
+        <!-- EDIT: set the exact date -->
+        <span class="date">2026.12</span>
+        <span class="what">KVgrad is accepted to <strong>ICLR 2027</strong>. The code is available in <a href="https://github.com/NVIDIA/kvpress" target="_blank" rel="noopener">NVIDIA KVpress</a>. The code for the video and vLLM extensions will be released soon.</span>
+      </li>
       <li>
         <span class="date">2026.07.11</span>
         <span class="what">Presented KVgrad at the <strong>AdaptFM Workshop @ ICML 2026</strong>.</span>
@@ -452,46 +451,47 @@
 
     <div class="metrics">
       <div class="metric">
-        <div class="num">6.42<small>×</small></div>
-        <div class="lab">avg. max compression<br />at &lt; 2% accuracy loss</div>
+        <div class="num">5.9<small>×</small></div>
+        <div class="lab">near-lossless compression ratio<br />(&lt; 2% loss), vs. 4.7× for KVzip+</div>
       </div>
       <div class="metric">
-        <div class="num">+32.4<small>%</small></div>
-        <div class="lab">NL-CR gain over KVzip+<br />(τ = 2, geom. mean)</div>
+        <div class="num">5.6<small>×</small></div>
+        <div class="lab">faster attention kernel<br />at 8:1 with KVgrad (MLP)</div>
       </div>
       <div class="metric">
-        <div class="num">0<small>×</small></div>
-        <div class="lab">measurable overhead<br />with the MLP surrogate</div>
+        <div class="num">2.06<small>×</small></div>
+        <div class="lab">faster vLLM serving at 4:1<br />(1.46–2.06× by workload)</div>
       </div>
     </div>
 
-    <p class="table-note">Near-lossless compression ratio (NL-CR) — the largest compression ratio staying within τ% of the uncompressed accuracy. Higher is better; KVgrad wins in nearly every setting.</p>
+    <p class="table-note">Near-lossless compression ratio (NL-CR): the largest compression ratio at which accuracy stays within 2% (relative) of the uncompressed model, as a geometric mean over subtasks. Higher is better. KVgrad is above KVzip+ in 7 of 8 settings. The 5.9× and 4.7× above are the geometric means of this table.</p>
 
     <div class="tbl-scroll">
       <table>
         <thead>
           <tr>
-            <th rowspan="2">Model</th>
-            <th rowspan="2">Method</th>
-            <th class="grp" colspan="2">RULER</th>
-            <th class="grp" colspan="2">LongBench</th>
-          </tr>
-          <tr>
-            <th>τ=2</th><th>τ=5</th><th>τ=2</th><th>τ=5</th>
+            <th>Model</th>
+            <th>Method</th>
+            <th>RULER-4K</th>
+            <th>LongBench</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="kvzip"><td>Qwen3-0.6B</td><td class="method">KVzip+</td><td>3.36</td><td>4.24</td><td>3.82</td><td>4.81</td></tr>
-          <tr class="kvgrad groupend"><td></td><td class="method">KVgrad</td><td>5.04</td><td>7.13</td><td>6.35</td><td>8.77</td></tr>
+          <tr class="kvzip"><td>Qwen3-0.6B</td><td class="method">KVzip+</td><td>3.36</td><td>3.48</td></tr>
+          <tr class="kvgrad"><td></td><td class="method">KVgrad</td><td>4.49</td><td>6.06</td></tr>
+          <tr class="groupend"><td></td><td class="method">KVgrad (MLP)</td><td>4.24</td><td>4.00</td></tr>
 
-          <tr class="kvzip"><td>Qwen3-4B</td><td class="method">KVzip+</td><td>5.81</td><td>6.82</td><td>5.28</td><td>6.35</td></tr>
-          <tr class="kvgrad groupend"><td></td><td class="method">KVgrad</td><td>7.19</td><td>8.90</td><td>6.96</td><td>8.77</td></tr>
+          <tr class="kvzip"><td>Qwen3-4B</td><td class="method">KVzip+</td><td>5.81</td><td>4.81</td></tr>
+          <tr class="kvgrad"><td></td><td class="method">KVgrad</td><td>7.19</td><td>5.28</td></tr>
+          <tr class="groupend"><td></td><td class="method">KVgrad (MLP)</td><td>8.00</td><td>4.81</td></tr>
 
-          <tr class="kvzip"><td>Qwen3-8B</td><td class="method">KVzip+</td><td>7.58</td><td>8.44</td><td>4.59</td><td>6.65</td></tr>
-          <tr class="kvgrad groupend"><td></td><td class="method">KVgrad</td><td>6.82</td><td>8.44</td><td>6.96</td><td>8.77</td></tr>
+          <tr class="kvzip"><td>Qwen3-8B</td><td class="method">KVzip+</td><td>7.19</td><td>4.76</td></tr>
+          <tr class="kvgrad"><td></td><td class="method">KVgrad</td><td>6.82</td><td>5.66</td></tr>
+          <tr class="groupend"><td></td><td class="method">KVgrad (MLP)</td><td>9.90</td><td>4.97</td></tr>
 
-          <tr class="kvzip"><td>Llama-3.1-8B</td><td class="method">KVzip+</td><td>6.13</td><td>9.90</td><td>3.67</td><td>6.17</td></tr>
-          <tr class="kvgrad"><td></td><td class="method">KVgrad</td><td>8.00</td><td>11.62</td><td>4.76</td><td>9.93</td></tr>
+          <tr class="kvzip"><td>Llama-3.1-8B</td><td class="method">KVzip+</td><td>6.13</td><td>3.67</td></tr>
+          <tr class="kvgrad"><td></td><td class="method">KVgrad</td><td>8.00</td><td>4.76</td></tr>
+          <tr><td></td><td class="method">KVgrad (MLP)</td><td>7.58</td><td>3.83</td></tr>
         </tbody>
       </table>
     </div>
@@ -499,9 +499,10 @@
     <div class="legend">
       <span><span class="dot" style="background:var(--blue)"></span>KVzip+ (strongest prior baseline)</span>
       <span><span class="dot" style="background:var(--accent)"></span>KVgrad (ours)</span>
+      <span><span class="dot" style="background:var(--ink)"></span>KVgrad (MLP), the distilled scorer</span>
     </div>
 
-    <p class="lead" style="margin-top:26px">Beyond text, KVgrad transfers to vision-language models — staying competitive on long-video benchmarks like <strong>VideoMME</strong> and <strong>MLVU</strong> — pointing to a unified path for importance-aware compression across modalities.</p>
+    <p class="lead" style="margin-top:26px">Beyond text, KVgrad transfers to vision-language models. On <strong>Video-MME</strong> and <strong>MLVU</strong> with Qwen3-VL-2B, 4B and 8B, it outperforms the video-specific baselines InfiniPot-V and V-CAST in every setting, and it is the best method at 64:1 and 128:1 compression.</p>
   </div>
 </section>
 
@@ -526,23 +527,24 @@
   </div>
 </section>
 
-<!-- ============ BIBTEX (hidden until venue is settled) ============ -->
-<!-- <section class="block">
+<!-- ============ BIBTEX ============ -->
+<section class="block">
   <div class="wrap">
     <div class="eyebrow section-label">Citation</div>
     <div class="copy-row">
       <h2 style="margin:0">BibTeX</h2>
       <button class="copy" id="copyBtn" type="button">Copy</button>
     </div>
-    <pre class="bib" id="bibtex"><span class="k">@inproceedings</span>{<span class="f">kwak2026kvgrad</span>,
+    <pre class="bib" id="bibtex"><span class="k">@inproceedings</span>{<span class="f">kwak2027kvgrad</span>,
   <span class="f">title</span>     = {KVgrad: Query-Agnostic KV Cache Eviction via
                Gradient-based Global Importance Scoring},
-  <span class="f">author</span>    = {Kwak, Jihwan and others},
-  <span class="f">booktitle</span> = {Advances in Neural Information Processing Systems (NeurIPS)},
-  <span class="f">year</span>      = {2026}
+  <span class="f">author</span>    = {Kwak, Jihwan and Joo, Sunghwan and Byun, Jaeseok
+               and Hwang, Jung Yoon and Moon, Taesup},
+  <span class="f">booktitle</span> = {International Conference on Learning Representations (ICLR)},
+  <span class="f">year</span>      = {2027}
 }</pre>
   </div>
-</section> -->
+</section>
 
 <!-- ============ FOOTER ============ -->
 <footer>
